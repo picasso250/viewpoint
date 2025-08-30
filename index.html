@@ -5,42 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI与就业：历史的启示</title>
     <style>
-        /* 蓝图风格基础 */
+        /* 白色背景风格基础 */
         :root {
-            --blueprint-bg: #1a2a3a; /* 深蓝灰色背景 */
-            --blueprint-text: #e0f2f1; /* 浅青色文本 */
-            --blueprint-accent: #66bb6a; /* 亮绿色强调 */
-            --blueprint-line: #4db6ac; /* 青色线条 */
-            --blueprint-light-bg: #263c50; /* 卡片背景 */
+            --light-bg: #ffffff; /* 白色背景 */
+            --dark-text: #333333; /* 深灰色文本 */
+            --accent-color: #4CAF50; /* 绿色强调 */
+            --line-color: #009688; /* 青色线条 */
+            --card-bg: #f5f5f5; /* 浅灰色卡片背景 */
             --font-mono: 'SFMono-Regular', 'Roboto Mono', monospace;
-            --font-sans: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            /* 优先使用苹果和微软的黑体，然后是开源字体，最后是通用无衬线字体 */
+            --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif;
         }
 
         body {
             font-family: var(--font-sans);
-            background-color: var(--blueprint-bg);
-            color: var(--blueprint-text);
-            line-height: 1.6;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.8; /* 调整行高以适应黑体和白色背景，提高可读性 */
             margin: 0;
             padding: 0;
             overflow-x: hidden; /* 防止水平滚动 */
-            font-size: 16px;
+            font-size: 17px; /* 略微增大基础字号 */
+            font-weight: 400; /* 默认字体不加粗 */
         }
 
         .container {
             max-width: 90%;
             margin: 20px auto;
-            padding: 0 10px;
+            padding: 0 15px;
         }
 
         h1, h2, h3 {
-            font-family: var(--font-mono);
-            color: var(--blueprint-accent);
+            font-family: var(--font-sans); /* 标题也使用黑体 */
+            color: var(--accent-color);
             text-align: center;
             margin-bottom: 25px;
             position: relative;
             padding-bottom: 10px;
+            font-weight: 600; /* 标题加粗 */
         }
+
+        h1 { font-size: 2.5em; }
+        h2 { font-size: 2em; }
+        h3 { font-size: 1.6em; }
 
         h1::after, h2::after {
             content: '';
@@ -48,38 +55,38 @@
             left: 50%;
             bottom: 0;
             transform: translateX(-50%);
-            width: 60px;
-            height: 2px;
-            background-color: var(--blueprint-line);
+            width: 70px; /* 稍长一点 */
+            height: 3px; /* 稍粗一点 */
+            background-color: var(--line-color);
         }
 
         p {
-            margin-bottom: 15px;
+            margin-bottom: 18px; /* 增加段落间距 */
             text-align: justify;
         }
 
-        /* 图片样式 */
-        .image-container {
+        /* 图片样式：撑满，不放框里 */
+        .full-width-image {
             text-align: center;
             margin: 30px 0;
-            padding: 15px;
-            background-color: var(--blueprint-light-bg);
-            border: 1px dashed var(--blueprint-line);
-            border-radius: 5px;
         }
 
-        .image-container img {
+        .full-width-image img {
             max-width: 100%;
             height: auto;
             display: block;
-            margin: 0 auto 10px auto;
-            border: 1px solid var(--blueprint-line);
+            margin: 0 auto 12px auto;
+            /* border: 1px solid #ddd; 如果需要细微边框 */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08); /* 增加一点阴影，让图片有立体感 */
+            border-radius: 4px; /* 稍微圆角 */
         }
 
-        .image-container figcaption {
-            font-size: 0.9em;
-            color: var(--blueprint-text);
-            font-family: var(--font-mono);
+        .full-width-image figcaption {
+            font-size: 0.95em;
+            color: #666666; /* 稍浅的灰色 */
+            font-family: var(--font-sans); /* 字幕也用黑体 */
+            line-height: 1.5;
+            padding: 0 10px;
         }
 
         /* 革命卡片 */
@@ -91,11 +98,11 @@
         }
 
         .revolution-card {
-            background-color: var(--blueprint-light-bg);
-            padding: 25px;
-            border: 2px solid var(--blueprint-line);
+            background-color: var(--card-bg);
+            padding: 28px; /* 稍微增加内边距 */
+            border: 1px solid var(--line-color); /* 边框稍微细一点 */
             border-radius: 8px;
-            box-shadow: 0 0 15px rgba(102, 187, 106, 0.2); /* 柔和的强调光晕 */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08); /* 柔和的阴影 */
             position: relative;
             overflow: hidden;
         }
@@ -106,27 +113,29 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 5px;
-            background-color: var(--blueprint-accent);
+            height: 6px; /* 稍微粗一点的顶部强调线 */
+            background-color: var(--accent-color);
         }
 
         .revolution-card h3 {
-            color: var(--blueprint-accent);
+            color: var(--accent-color);
             margin-top: 0;
             margin-bottom: 15px;
-            font-size: 1.4em;
+            font-size: 1.5em; /* 略微增大 */
             text-align: left;
+            font-weight: 600;
         }
         .revolution-card h3::after {
             content: none; /* 移除卡片标题下划线 */
         }
 
         .revolution-card .timeline {
-            font-family: var(--font-mono);
-            color: var(--blueprint-line);
+            font-family: var(--font-mono); /* 时间线保持等宽字体，增加区分度 */
+            color: var(--line-color);
             display: block;
-            margin-bottom: 10px;
-            font-size: 0.95em;
+            margin-bottom: 12px;
+            font-size: 1em;
+            font-weight: 500; /* 稍加粗 */
         }
 
         .revolution-card ul {
@@ -137,57 +146,75 @@
 
         .revolution-card li {
             position: relative;
-            padding-left: 20px;
-            margin-bottom: 8px;
-            color: var(--blueprint-text);
+            padding-left: 25px; /* 增加左侧间距 */
+            margin-bottom: 10px;
+            color: var(--dark-text);
+            line-height: 1.7; /* 增加行高 */
         }
 
         .revolution-card li::before {
-            content: '›'; /* 箭头符号 */
+            content: '•'; /* 使用实心圆点，更简洁 */
             position: absolute;
             left: 0;
-            color: var(--blueprint-accent);
+            color: var(--accent-color);
             font-weight: bold;
+            font-size: 1.2em;
+            top: 0px; /* 微调位置 */
         }
 
         /* 强调段落 */
         .highlight-box {
-            background-color: var(--blueprint-light-bg);
-            padding: 25px;
-            border: 1px solid var(--blueprint-accent);
-            border-left: 5px solid var(--blueprint-accent);
-            margin: 30px 0;
-            border-radius: 5px;
+            background-color: var(--card-bg);
+            padding: 30px; /* 增加内边距 */
+            border: 1px solid var(--accent-color);
+            border-left: 6px solid var(--accent-color); /* 强调线粗一点 */
+            margin: 35px 0;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* 柔和的阴影 */
         }
 
         .highlight-box h2 {
             text-align: left;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
+            font-weight: 600;
         }
         .highlight-box h2::after {
             left: 0;
             transform: translateX(0);
-            width: 40px;
+            width: 50px; /* 强调下划线稍长 */
+            height: 3px;
+        }
+        .highlight-box p {
+            line-height: 1.8;
+        }
+        .highlight-box b {
+            font-weight: 600; /* 加粗文字 */
+            color: var(--accent-color);
         }
 
         /* 结论 */
         .conclusion {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 2px dashed var(--blueprint-line);
+            margin-top: 50px; /* 增加顶部间距 */
+            padding-top: 25px;
+            border-top: 2px dashed var(--line-color);
             text-align: center;
         }
 
         .conclusion p {
-            font-size: 1.1em;
-            font-weight: bold;
-            color: var(--blueprint-accent);
+            font-size: 1.15em; /* 稍微增大 */
+            font-weight: 600; /* 加粗 */
+            color: var(--accent-color);
+            line-height: 1.6;
+        }
+        .conclusion strong {
+            font-weight: 700; /* 更粗的强调 */
+            color: var(--accent-color);
         }
 
         /* 手机适配 */
         @media (min-width: 768px) {
             .container {
-                max-width: 800px; /* 增大平板和桌面宽度 */
+                max-width: 850px; /* 增大平板和桌面宽度 */
             }
             .revolution-grid {
                 flex-direction: row; /* 平板及以上横向排列 */
@@ -195,20 +222,21 @@
                 justify-content: center;
             }
             .revolution-card {
-                flex: 1 1 calc(33% - 25px); /* 每行3个，减去gap */
-                max-width: calc(33% - 25px);
+                flex: 1 1 calc(33.33% - 25px); /* 每行3个，减去gap */
+                max-width: calc(33.33% - 25px);
             }
+             /* 错落有致效果，在白色背景下可能不如深色背景明显，但可以保留 */
              .revolution-card:nth-child(even) {
-                margin-top: 20px; /* 错落有致效果 */
+                margin-top: 20px;
             }
         }
         @media (min-width: 1024px) {
             .container {
-                max-width: 960px;
+                max-width: 1000px; /* 进一步增大宽度 */
             }
             .revolution-card {
-                flex: 1 1 calc(33% - 25px); /* 确保在大屏幕上也是3个 */
-                max-width: calc(33% - 25px);
+                flex: 1 1 calc(33.33% - 25px);
+                max-width: calc(33.33% - 25px);
             }
         }
     </style>
@@ -219,7 +247,7 @@
 
         <p>在讨论人工智能（AI）对就业市场的影响时，我们不应止步于猜测，而应以史为鉴，审慎分析。回顾人类历史上的几次重大技术革命，或许能为我们理解AI带来的未来提供宝贵线索。</p>
 
-        <div class="image-container">
+        <div class="full-width-image">
             <img src="world-population-10000BC.png" alt="公元前1万年以来世界人口增长图">
             <figcaption>图1: 工业革命前人类社会人口增长曲线平缓如斯，数千年间变化微乎其微。</figcaption>
         </div>
@@ -232,7 +260,7 @@
                 <h3>工业革命</h3>
                 <span class="timeline">✦ 18世纪中叶 - 19世纪中叶 (约1750s-1850s)</span>
                 <ul>
-                    <li>核心动力：蒸汽机、机械化生产</li>
+                    <li>核心动力：蒸汽机、机械化生产。</li>
                     <li>变革：工厂制度兴起，生产效率呈指数级增长。</li>
                     <li>就业影响：织布工等传统手工业者面临失业，但同时催生了矿工、机械师、工厂工人等大量新岗位。</li>
                     <li>人口关联：全球人口首次突破10亿，开启了持续高速增长的序幕。</li>
@@ -243,7 +271,7 @@
                 <h3>电气革命</h3>
                 <span class="timeline">✦ 19世纪70年代 - 20世纪初 (约1870s-1910s)</span>
                 <ul>
-                    <li>核心动力：电力、内燃机、新材料</li>
+                    <li>核心动力：电力、内燃机、新材料。</li>
                     <li>变革：大规模生产模式确立，交通通信效率飞跃。</li>
                     <li>就业影响：电工、工程师、汽车制造工人、电话接线员等全新职业大量涌现。</li>
                     <li>人口关联：全球人口持续加速增长，城市化进程加快。</li>
@@ -254,7 +282,7 @@
                 <h3>信息革命</h3>
                 <span class="timeline">✦ 20世纪70年代 - 21世纪初 (约1970s-2010s)</span>
                 <ul>
-                    <li>核心动力：计算机、互联网、信息技术</li>
+                    <li>核心动力：计算机、互联网、信息技术。</li>
                     <li>变革：全球化加速，知识经济崛起，信息获取与传播方式颠覆。</li>
                     <li>就业影响：编程员、数据分析师、网络管理员等岗位爆炸式增长，服务业蓬勃发展。</li>
                     <li>人口关联：世界人口突破60亿大关，并继续保持强劲增长。</li>
@@ -262,7 +290,7 @@
             </div>
         </div>
 
-        <div class="image-container">
+        <div class="full-width-image">
             <img src="World-Population-Growth-1700-2100.png" alt="1700-2100年世界人口增长图">
             <figcaption>图2: 工业革命以来，人类技术进步与人口增长曲线紧密相随，每一次革命都伴随着人口的显著攀升。</figcaption>
         </div>
