@@ -15,6 +15,7 @@
             --font-mono: 'SFMono-Regular', 'Roboto Mono', monospace;
             /* 优先使用苹果和微软的黑体，然后是开源字体，最后是通用无衬线字体 */
             --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif;
+            --contrast-accent: #FF7043; /* 新增对比色：深橙色 */
         }
 
         body {
@@ -45,7 +46,33 @@
             font-weight: 600; /* 标题加粗 */
         }
 
-        h1 { font-size: 2.5em; }
+        /* 主标题样式调整 */
+        h1 {
+            font-size: 2.8em; /* 主标题更大 */
+            line-height: 1.2; /* 调整主标题行高 */
+            margin-bottom: 30px; /* 标题与下方内容间距 */
+            padding-bottom: 15px; /* 标题下划线与文字的距离 */
+        }
+
+        h1 span.main-title {
+            display: block; /* 强制主标题换行 */
+            color: var(--dark-text); /* 主标题使用深色文本，更突出 */
+            font-weight: 700; /* 更粗 */
+            margin-bottom: 5px; /* 主标题与副标题间距 */
+            font-size: 1em; /* 相对于h1的默认字体大小，保持h1的整体大小控制 */
+        }
+
+        h1 span.subtitle {
+            display: block; /* 副标题换行 */
+            font-size: 0.6em; /* 副标题相对h1的字号，使其更小 */
+            color: var(--contrast-accent); /* 撞色效果 */
+            font-weight: 500; /* 副标题不那么粗 */
+            letter-spacing: 1px; /* 增加一点字间距 */
+            margin-top: 15px; /* 与主标题的间距 */
+            margin-bottom: 5px;
+        }
+
+
         h2 { font-size: 2em; }
         h3 { font-size: 1.6em; }
 
@@ -258,7 +285,10 @@
 </head>
 <body>
     <div class="container">
-        <h1>AI与就业：历史的启示</h1>
+        <h1>
+            <span class="main-title">AI与就业</span>
+            <span class="subtitle">历史的启示</span>
+        </h1>
 
         <p>在讨论人工智能（AI）对就业市场的影响时，我们不应止步于猜测，而应以史为鉴，审慎分析。回顾人类历史上的几次重大技术革命，或许能为我们理解AI带来的未来提供宝贵线索。</p>
 
