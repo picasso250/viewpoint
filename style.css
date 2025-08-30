@@ -1,4 +1,6 @@
-/* 通用样式与重置 (保留原有) */
+/* =========================================
+   通用样式与重置 (蓝图风格)
+   ========================================= */
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -6,237 +8,387 @@
 }
 
 body {
-    font-family: 'Noto Sans SC', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Noto Sans SC', 'Arial', sans-serif; /* 确保中文字体优先，英文用更通用的无衬线 */
     line-height: 1.6;
-    color: #333;
-    background-color: #f4f7f6; /* 浅灰色背景 */
-    padding: 20px;
+    color: #E0F2F7; /* 浅青色/接近白色字体 */
+    background-color: #001F3F; /* 深蓝背景 */
+    padding: 25px; /* 增加外部留白 */
+    font-size: 1.05em; /* 基础字体稍大，提高易读性 */
 }
 
-/* 容器布局 (保留原有) */
+/* 链接颜色 */
+a {
+    color: #80DEEA; /* 浅青色链接 */
+    text-decoration: none; /* 默认无下划线 */
+    border-bottom: 1px dotted #80DEEA; /* 虚线强调 */
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+a:hover {
+    color: #B3E5FC; /* 悬停时更亮 */
+    border-bottom: 1px solid #B3E5FC; /* 实线强调 */
+}
+
+/* =========================================
+   容器布局 (蓝图风格)
+   ========================================= */
 .container {
-    max-width: 800px;
+    max-width: 850px; /* 稍宽一点 */
     margin: 0 auto;
-    background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    padding: 30px;
+    background-color: #002B4E; /* 容器背景色，比body稍亮 */
+    border-radius: 0; /* 直角 */
+    box-shadow: none; /* 移除阴影 */
+    border: 1px solid #005A8F; /* 细边框，模拟图纸边缘 */
+    padding: 35px 40px; /* 增加内边距 */
+    position: relative; /* 用于可能的背景网格或线条 */
+    overflow: hidden; /* 防止内容溢出边框 */
 }
 
-/* 头部样式 (保留原有，调整图标位置) */
+/* 可以在这里添加一个微妙的背景网格效果，如果需要的话
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: linear-gradient(0deg, transparent 99%, #003D73 100%), linear-gradient(90deg, transparent 99%, #003D73 100%);
+    background-size: 25px 25px; // 调整网格大小
+    opacity: 0.1; // 调整透明度
+    pointer-events: none; // 确保不干扰交互
+    z-index: 0;
+}
+*/
+
+/* =========================================
+   头部样式 (蓝图风格)
+   ========================================= */
 header {
     text-align: center;
-    margin-bottom: 40px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #eee;
+    margin-bottom: 50px;
+    padding-bottom: 25px;
+    border-bottom: 1px dashed #005A8F; /* 虚线分隔 */
+    position: relative; /* 确保内容在::before之上 */
+    z-index: 1; /* 确保标题在可能存在的网格背景之上 */
 }
 
 header h1 {
-    font-size: 2.5em;
-    color: #2c3e50;
-    margin-bottom: 10px;
-    line-height: 1.3;
-    display: flex; /* 使得标题和图标可以横向对齐 */
-    align-items: center; /* 垂直居中对齐 */
-    justify-content: center; /* 水平居中 */
+    font-size: 2.8em; /* 标题更大 */
+    color: #80DEEA; /* 浅青色标题 */
+    margin-bottom: 12px;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 0 10px rgba(128, 222, 234, 0.6); /* 标题光晕效果 */
 }
 
 .header-icon {
-    margin-right: 15px; /* 图标与文字的间距 */
-    color: #4CAF50; /* 图标颜色 */
-    font-size: 1.2em; /* 图标大小 */
+    margin-right: 18px; /* 图标与文字的间距 */
+    color: #B3E5FC; /* 浅蓝色图标 */
+    font-size: 1.1em; /* 图标大小 */
 }
 
 header .subtitle {
-    font-size: 1.1em;
-    color: #7f8c8d;
+    font-size: 1.15em;
+    color: #A7D9F2; /* 稍暗的浅蓝色副标题 */
     font-weight: 300;
-    margin-top: 10px;
+    margin-top: 15px;
+    text-shadow: 0 0 5px rgba(0,0,0,0.4); /* 轻微文字阴影，增加对比度 */
 }
 
-/* 移除了 .header-image 的样式，因为它被移除了 */
-
-/* 卡片式内容区域 (保留原有) */
+/* =========================================
+   卡片式内容区域 (蓝图风格)
+   ========================================= */
 .card {
-    background-color: #fff;
-    border-radius: 10px;
-    padding: 25px 30px;
-    margin-bottom: 30px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    line-height: 1.7;
+    background-color: #002545; /* 区块背景色，比容器背景更深 */
+    border-radius: 0; /* 直角 */
+    padding: 30px 35px;
+    margin-bottom: 35px;
+    box-shadow: none; /* 移除阴影 */
+    border: 1px solid #00427A; /* 更细的边框，区分内外 */
+    position: relative;
+    z-index: 1;
 }
 
-/* 重点引用框 (保留原有) */
+/* =========================================
+   重点引用框 (蓝图风格)
+   ========================================= */
 .highlight-box {
-    background-color: #e8f5e9; /* 浅绿色背景 */
-    border-left: 5px solid #4CAF50; /* 绿色左边框 */
-    padding: 18px 25px;
-    margin: 25px 0;
-    border-radius: 5px;
+    background-color: #003D73; /* 引用框背景色 */
+    border-left: 4px solid #B3E5FC; /* 浅蓝色左边框 */
+    padding: 20px 30px;
+    margin: 30px 0;
+    border-radius: 0; /* 直角 */
     font-style: italic;
-    color: #2e7d32; /* 深绿色文字 */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    color: #E0F2F7;
+    box-shadow: none; /* 移除阴影 */
+    text-shadow: 0 0 2px rgba(0,0,0,0.5); /* 轻微文字阴影 */
 }
 
 .highlight-text {
-    font-size: 1.15em;
+    font-size: 1.2em;
     line-height: 1.5;
     margin-bottom: 0;
 }
 
-
-/* 段落和列表 (保留原有，调整部分样式) */
+/* =========================================
+   段落和列表 (蓝图风格)
+   ========================================= */
 p {
-    margin-bottom: 1em;
+    margin-bottom: 1.2em; /* 增加段落间距 */
     font-size: 1.05em;
+    text-shadow: 0 0 2px rgba(0,0,0,0.3); /* 轻微文字阴影 */
 }
 
 ul {
-    margin-bottom: 1em;
-    margin-left: 20px;
-    list-style: none; /* 移除默认列表点，我们用Font Awesome图标 */
+    margin-bottom: 1.5em;
+    margin-left: 25px;
+    list-style: none; /* 移除默认列表点 */
     padding-left: 0;
 }
 
 li {
-    margin-bottom: 0.8em;
-    font-size: 1em;
+    margin-bottom: 1em; /* 增加列表项间距 */
+    font-size: 1.0em;
     display: flex;
     align-items: flex-start;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
-li .icon {
-    margin-right: 12px;
-    color: #2980b9;
+li .icon { /* 列表项内部的Font Awesome图标 */
+    margin-right: 15px;
+    color: #80DEEA; /* 浅青色图标 */
     font-size: 1.1em;
-    min-width: 20px;
+    min-width: 22px;
     text-align: center;
-    padding-top: 2px;
+    padding-top: 3px;
+    text-shadow: 0 0 5px rgba(128, 222, 234, 0.4); /* 图标光晕 */
 }
 
 li strong {
-    color: #34495e;
-}
-
-.strong-point {
+    color: #B3E5FC; /* 更亮的浅蓝色加粗文字 */
     font-weight: 700;
-    color: #2c3e50;
-    background-color: #f0f8ff; /* 浅蓝色背景 */
-    padding: 10px 15px;
-    border-radius: 5px;
-    margin-top: 1.5em;
-    text-align: center;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-/* 各个分节标题 (保留原有，增加图标样式) */
+.strong-point { /* 用于特别强调的段落 */
+    font-weight: 700;
+    color: #B3E5FC;
+    background-color: #003366; /* 强调背景色 */
+    padding: 15px 20px;
+    border-radius: 0; /* 直角 */
+    margin-top: 2em;
+    text-align: center;
+    border: 1px dashed #005A8F; /* 虚线边框 */
+    text-shadow: 0 0 3px rgba(179, 229, 252, 0.5); /* 强调文字光晕 */
+}
+
+/* =========================================
+   各个分节标题 (蓝图风格)
+   ======================================== */
 h2 {
-    font-size: 1.8em;
-    color: #2980b9;
-    margin-bottom: 20px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid #ecf0f1;
+    font-size: 2.2em; /* 主标题更大 */
+    color: #80DEEA; /* 浅青色主标题 */
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #005A8F; /* 细线分隔 */
     display: flex;
     align-items: center;
+    text-shadow: 0 0 8px rgba(128, 222, 234, 0.6); /* 标题光晕 */
+    font-weight: 700;
 }
 
 .section-title-icon {
-    margin-right: 15px;
-    color: #28a745;
+    margin-right: 18px;
+    color: #B3E5FC; /* 浅蓝色图标 */
     font-size: 1.2em;
+    text-shadow: 0 0 5px rgba(179, 229, 252, 0.5); /* 图标光晕 */
 }
 
 h3 {
-    font-size: 1.4em;
-    color: #34495e;
-    margin-top: 25px;
-    margin-bottom: 15px;
+    font-size: 1.6em; /* 次级标题 */
+    color: #A7D9F2; /* 稍暗的浅蓝色次级标题 */
+    margin-top: 35px;
+    margin-bottom: 18px;
     display: flex;
     align-items: center;
-}
-h3 .icon {
-    margin-right: 10px;
-    color: #ff9800;
-    font-size: 1em;
-}
-
-
-/* 强调文字 (保留原有) */
-strong {
+    padding-bottom: 5px;
+    border-bottom: 1px dotted #00427A; /* 虚线分隔 */
+    text-shadow: 0 0 3px rgba(167, 217, 242, 0.4); /* 次级标题光晕 */
     font-weight: 600;
 }
+h3 .icon {
+    margin-right: 12px;
+    color: #B3E5FC; /* 浅蓝色图标 */
+    font-size: 1em;
+    text-shadow: 0 0 4px rgba(179, 229, 252, 0.5); /* 图标光晕 */
+}
 
-/* 新增的图表容器和图片样式 */
+
+/* =========================================
+   图表容器和图片样式 (蓝图风格)
+   ========================================= */
 .chart-container {
-    margin: 30px auto; /* 居中显示 */
+    margin: 40px auto;
     max-width: 100%;
     text-align: center;
-    background-color: #f8f8f8;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 15px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    background-color: #003366; /* 图表容器背景色 */
+    border: 1px solid #005A8F;
+    border-radius: 0; /* 直角 */
+    padding: 20px;
+    box-shadow: none; /* 移除阴影 */
+    position: relative;
+    z-index: 1;
 }
 
 .chart-image {
     max-width: 100%;
     height: auto;
-    border-radius: 5px;
-    margin-bottom: 10px;
+    border-radius: 0; /* 直角 */
+    margin-bottom: 15px;
+    border: 1px solid #00427A; /* 图片边框 */
+    filter: brightness(0.9) contrast(1.1); /* 略微调整图片亮度对比度，使其更适应深色背景 */
 }
 
 figcaption {
-    font-size: 0.95em;
-    color: #555;
-    line-height: 1.4;
+    font-size: 1em;
+    color: #A7D9F2;
+    line-height: 1.5;
     font-style: italic;
-    padding: 5px 0;
+    padding: 8px 0;
+    text-shadow: 0 0 2px rgba(0,0,0,0.4);
 }
 figcaption strong {
-    color: #333;
+    color: #B3E5FC;
 }
 
 
-/* 页脚样式 (保留原有) */
+/* =========================================
+   页脚样式 (蓝图风格)
+   ========================================= */
 footer {
     text-align: center;
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid #eee;
-    color: #7f8c8d;
+    margin-top: 50px;
+    padding-top: 25px;
+    border-top: 1px dashed #005A8F; /* 虚线分隔 */
+    color: #A7D9F2;
     font-size: 0.95em;
-    line-height: 1.5;
+    line-height: 1.6;
+    text-shadow: 0 0 2px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
 }
 
 footer .copyright {
-    margin-top: 10px;
+    margin-top: 15px;
     font-size: 0.85em;
+    color: #7f8c8d; /* 版权信息可以稍暗 */
 }
 
 
-/* 移动设备适配 (保留原有，确保新元素也适配) */
+/* =========================================
+   移动设备适配 (保留原有结构，调整尺寸适应蓝图风格)
+   ========================================= */
 @media (max-width: 768px) {
     body {
-        padding: 15px;
+        padding: 18px;
+        font-size: 1em;
     }
 
     .container {
-        padding: 20px;
-        border-radius: 8px;
+        padding: 25px 30px;
     }
 
     header h1 {
-        font-size: 1.8em;
+        font-size: 2.2em;
         flex-direction: column;
     }
     .header-icon {
         margin-right: 0;
+        margin-bottom: 12px;
+    }
+
+    header .subtitle {
+        font-size: 1.05em;
+    }
+
+    .card {
+        padding: 25px 30px;
+        margin-bottom: 30px;
+    }
+
+    h2 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+    .section-title-icon {
+        font-size: 1.1em;
+        margin-right: 15px;
+    }
+
+    h3 {
+        font-size: 1.4em;
+        margin-top: 30px;
+        margin-bottom: 15px;
+    }
+    h3 .icon {
+        font-size: 0.95em;
+        margin-right: 10px;
+    }
+
+    p {
+        font-size: 1em;
+    }
+
+    li {
+        font-size: 0.95em;
+        margin-bottom: 0.8em;
+    }
+    li .icon {
+        font-size: 1em;
+        margin-right: 12px;
+        min-width: 20px;
+    }
+
+    .highlight-text {
+        font-size: 1.1em;
+        padding: 18px 25px;
+    }
+
+    .chart-container {
+        margin: 30px auto;
+        padding: 15px;
+    }
+    figcaption {
+        font-size: 0.9em;
+    }
+
+    footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        font-size: 0.95em;
+    }
+
+    .container {
+        padding: 20px 25px;
+    }
+
+    header h1 {
+        font-size: 1.8em;
+    }
+    .header-icon {
+        font-size: 1em;
         margin-bottom: 10px;
     }
 
     header .subtitle {
-        font-size: 1em;
+        font-size: 0.95em;
     }
 
     .card {
@@ -248,11 +400,19 @@ footer .copyright {
         font-size: 1.5em;
         margin-bottom: 15px;
     }
+    .section-title-icon {
+        font-size: 1em;
+        margin-right: 12px;
+    }
 
     h3 {
-        font-size: 1.2em;
-        margin-top: 20px;
-        margin-bottom: 10px;
+        font-size: 1.25em;
+        margin-top: 25px;
+        margin-bottom: 12px;
+    }
+    h3 .icon {
+        font-size: 0.85em;
+        margin-right: 10px;
     }
 
     p {
@@ -261,105 +421,30 @@ footer .copyright {
 
     li {
         font-size: 0.9em;
-    }
-
-    .highlight-text {
-        font-size: 1em;
-    }
-
-    .chart-container {
-        margin: 20px auto;
-        padding: 10px;
-    }
-    figcaption {
-        font-size: 0.9em;
-    }
-
-    footer {
-        margin-top: 30px;
-        padding-top: 15px;
-        font-size: 0.85em;
-    }
-}
-
-@media (max-width: 480px) {
-    body {
-        padding: 10px;
-    }
-
-    .container {
-        padding: 15px;
-        border-radius: 6px;
-    }
-
-    header h1 {
-        font-size: 1.5em;
-    }
-    .header-icon {
-        font-size: 1em;
-        margin-bottom: 8px;
-    }
-
-    header .subtitle {
-        font-size: 0.9em;
-    }
-
-    .card {
-        padding: 15px 20px;
-        margin-bottom: 20px;
-    }
-
-    h2 {
-        font-size: 1.3em;
-        margin-bottom: 12px;
-    }
-    .section-title-icon {
-        font-size: 1.1em;
-        margin-right: 10px;
-    }
-
-    h3 {
-        font-size: 1.1em;
-        margin-top: 18px;
-        margin-bottom: 8px;
-    }
-    h3 .icon {
-        font-size: 0.9em;
-        margin-right: 8px;
-    }
-
-
-    p {
-        font-size: 0.9em;
-    }
-
-    li {
-        font-size: 0.85em;
-        margin-bottom: 0.6em;
+        margin-bottom: 0.7em;
     }
     li .icon {
-        font-size: 1em;
+        font-size: 0.95em;
         margin-right: 10px;
         min-width: 18px;
     }
 
-
     .highlight-text {
-        font-size: 0.95em;
+        font-size: 1em;
         padding: 15px 20px;
     }
 
     .chart-container {
-        margin: 15px auto;
-        padding: 8px;
+        margin: 25px auto;
+        padding: 12px;
     }
     figcaption {
-        font-size: 0.8em;
+        font-size: 0.85em;
     }
 
     footer {
-        margin-top: 25px;
-        padding-top: 12px;
+        margin-top: 35px;
+        padding-top: 18px;
         font-size: 0.8em;
     }
 }
