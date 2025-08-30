@@ -146,20 +146,35 @@
 
         .revolution-card li {
             position: relative;
-            padding-left: 25px; /* 增加左侧间距 */
-            margin-bottom: 10px;
-            color: var(--dark-text);
-            line-height: 1.7; /* 增加行高 */
+            /* 使用flex布局来对齐标签和内容 */
+            display: flex;
+            align-items: flex-start; /* 顶部对齐 */
+            margin-bottom: 12px; /* 增加列表项间距 */
+            padding-left: 0; /* 移除默认内边距 */
         }
 
+        /* 移除原有的伪元素圆点 */
         .revolution-card li::before {
-            content: '•'; /* 使用实心圆点，更简洁 */
-            position: absolute;
-            left: 0;
-            color: var(--accent-color);
-            font-weight: bold;
-            font-size: 1.2em;
-            top: 0px; /* 微调位置 */
+            content: none;
+        }
+
+        .revolution-card .card-label {
+            flex-shrink: 0; /* 防止标签文字被压缩 */
+            width: 80px; /* 给标签一个固定宽度 */
+            font-size: 0.88em; /* 标签字号稍小 */
+            color: var(--line-color); /* 使用强调色，但稍浅一些 */
+            font-weight: 500; /* 稍加粗 */
+            margin-right: 12px; /* 标签与内容间的间距 */
+            text-align: right; /* 标签文字右对齐 */
+            line-height: 1.7; /* 保持与内容相同的行高 */
+            position: relative;
+            top: 1px; /* 微调垂直位置 */
+        }
+
+        .revolution-card .card-content {
+            flex-grow: 1; /* 内容占据剩余空间 */
+            color: var(--dark-text);
+            line-height: 1.7;
         }
 
         /* 强调段落 */
@@ -260,10 +275,10 @@
                 <h3>工业革命</h3>
                 <span class="timeline">✦ 18世纪中叶 - 19世纪中叶 (约1750s-1850s)</span>
                 <ul>
-                    <li>核心动力：蒸汽机、机械化生产。</li>
-                    <li>变革：工厂制度兴起，生产效率呈指数级增长。</li>
-                    <li>就业影响：织布工等传统手工业者面临失业，但同时催生了矿工、机械师、工厂工人等大量新岗位。</li>
-                    <li>人口关联：全球人口首次突破10亿，开启了持续高速增长的序幕。</li>
+                    <li><span class="card-label">核心动力</span><span class="card-content">蒸汽机、机械化生产。</span></li>
+                    <li><span class="card-label">变革</span><span class="card-content">工厂制度兴起，生产效率呈指数级增长。</span></li>
+                    <li><span class="card-label">就业影响</span><span class="card-content">织布工等传统手工业者面临失业，但同时催生了矿工、机械师、工厂工人等大量新岗位。</span></li>
+                    <li><span class="card-label">人口关联</span><span class="card-content">全球人口首次突破10亿，开启了持续高速增长的序幕。</span></li>
                 </ul>
             </div>
 
@@ -271,10 +286,10 @@
                 <h3>电气革命</h3>
                 <span class="timeline">✦ 19世纪70年代 - 20世纪初 (约1870s-1910s)</span>
                 <ul>
-                    <li>核心动力：电力、内燃机、新材料。</li>
-                    <li>变革：大规模生产模式确立，交通通信效率飞跃。</li>
-                    <li>就业影响：电工、工程师、汽车制造工人、电话接线员等全新职业大量涌现。</li>
-                    <li>人口关联：全球人口持续加速增长，城市化进程加快。</li>
+                    <li><span class="card-label">核心动力</span><span class="card-content">电力、内燃机、新材料。</span></li>
+                    <li><span class="card-label">变革</span><span class="card-content">大规模生产模式确立，交通通信效率飞跃。</span></li>
+                    <li><span class="card-label">就业影响</span><span class="card-content">电工、工程师、汽车制造工人、电话接线员等全新职业大量涌现。</span></li>
+                    <li><span class="card-label">人口关联</span><span class="card-content">全球人口持续加速增长，城市化进程加快。</span></li>
                 </ul>
             </div>
 
@@ -282,10 +297,10 @@
                 <h3>信息革命</h3>
                 <span class="timeline">✦ 20世纪70年代 - 21世纪初 (约1970s-2010s)</span>
                 <ul>
-                    <li>核心动力：计算机、互联网、信息技术。</li>
-                    <li>变革：全球化加速，知识经济崛起，信息获取与传播方式颠覆。</li>
-                    <li>就业影响：编程员、数据分析师、网络管理员等岗位爆炸式增长，服务业蓬勃发展。</li>
-                    <li>人口关联：世界人口突破60亿大关，并继续保持强劲增长。</li>
+                    <li><span class="card-label">核心动力</span><span class="card-content">计算机、互联网、信息技术。</span></li>
+                    <li><span class="card-label">变革</span><span class="card-content">全球化加速，知识经济崛起，信息获取与传播方式颠覆。</span></li>
+                    <li><span class="card-label">就业影响</span><span class="card-content">编程员、数据分析师、网络管理员等岗位爆炸式增长，服务业蓬勃发展。</span></li>
+                    <li><span class="card-label">人口关联</span><span class="card-content">世界人口突破60亿大关，并继续保持强劲增长。</span></li>
                 </ul>
             </div>
         </div>
