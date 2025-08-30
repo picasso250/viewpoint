@@ -248,9 +248,20 @@
             color: var(--accent-color);
             line-height: 1.6;
         }
+        /* 结论中的强调文字 */
         .conclusion strong {
             font-weight: 700; /* 更粗的强调 */
-            color: var(--accent-color);
+            color: var(--contrast-accent); /* 使用对比色，更突出 */
+        }
+
+        /* 新增：关键词高亮样式 */
+        .keyword-highlight {
+            color: var(--contrast-accent); /* 使用对比色 */
+            font-weight: 600; /* 加粗 */
+            /* 可以考虑添加背景色或下划线增强效果，例如： */
+            /* background-color: rgba(255, 112, 67, 0.1); */
+            /* border-bottom: 2px dotted var(--contrast-accent); */
+            /* text-decoration: underline wavy var(--contrast-accent) 1px; */
         }
 
         /* 手机适配 */
@@ -290,7 +301,7 @@
             <span class="subtitle">历史的启示</span>
         </h1>
 
-        <p>在讨论人工智能（AI）对就业市场的影响时，我们不应止步于猜测，而应以史为鉴，审慎分析。回顾人类历史上的几次重大技术革命，或许能为我们理解AI带来的未来提供宝贵线索。</p>
+        <p>在讨论人工智能（AI）对就业市场的影响时，我们不应止步于猜测，而应<span class="keyword-highlight">以史为鉴</span>，审慎分析。回顾人类历史上的几次重大技术革命，或许能为我们理解AI带来的未来提供宝贵线索。</p>
 
         <div class="full-width-image">
             <img src="world-population-10000BC.png" alt="公元前1万年以来世界人口增长图">
@@ -306,9 +317,9 @@
                 <span class="timeline">✦ 18世纪中叶 - 19世纪中叶 (约1750s-1850s)</span>
                 <ul>
                     <li><span class="card-label">核心动力</span><span class="card-content">蒸汽机、机械化生产。</span></li>
-                    <li><span class="card-label">变革</span><span class="card-content">工厂制度兴起，生产效率呈指数级增长。</span></li>
-                    <li><span class="card-label">就业影响</span><span class="card-content">织布工等传统手工业者面临失业，但同时催生了矿工、机械师、工厂工人等大量新岗位。</span></li>
-                    <li><span class="card-label">人口关联</span><span class="card-content">全球人口首次突破10亿，开启了持续高速增长的序幕。</span></li>
+                    <li><span class="card-label">变革</span><span class="card-content">工厂制度兴起，生产效率呈<span class="keyword-highlight">指数级增长</span>。</span></li>
+                    <li><span class="card-label">就业影响</span><span class="card-content">织布工等传统手工业者面临失业，但同时催生了矿工、机械师、工厂工人等<span class="keyword-highlight">大量新岗位</span>。</span></li>
+                    <li><span class="card-label">人口关联</span><span class="card-content">全球人口首次突破10亿，开启了<span class="keyword-highlight">持续高速增长</span>的序幕。</span></li>
                 </ul>
             </div>
 
@@ -317,9 +328,9 @@
                 <span class="timeline">✦ 19世纪70年代 - 20世纪初 (约1870s-1910s)</span>
                 <ul>
                     <li><span class="card-label">核心动力</span><span class="card-content">电力、内燃机、新材料。</span></li>
-                    <li><span class="card-label">变革</span><span class="card-content">大规模生产模式确立，交通通信效率飞跃。</span></li>
-                    <li><span class="card-label">就业影响</span><span class="card-content">电工、工程师、汽车制造工人、电话接线员等全新职业大量涌现。</span></li>
-                    <li><span class="card-label">人口关联</span><span class="card-content">全球人口持续加速增长，城市化进程加快。</span></li>
+                    <li><span class="card-label">变革</span><span class="card-content">大规模生产模式确立，交通通信<span class="keyword-highlight">效率飞跃</span>。</span></li>
+                    <li><span class="card-label">就业影响</span><span class="card-content">电工、工程师、汽车制造工人、电话接线员等<span class="keyword-highlight">全新职业大量涌现</span>。</span></li>
+                    <li><span class="card-label">人口关联</span><span class="card-content">全球人口<span class="keyword-highlight">持续加速增长</span>，城市化进程加快。</span></li>
                 </ul>
             </div>
 
@@ -328,9 +339,9 @@
                 <span class="timeline">✦ 20世纪70年代 - 21世纪初 (约1970s-2010s)</span>
                 <ul>
                     <li><span class="card-label">核心动力</span><span class="card-content">计算机、互联网、信息技术。</span></li>
-                    <li><span class="card-label">变革</span><span class="card-content">全球化加速，知识经济崛起，信息获取与传播方式颠覆。</span></li>
-                    <li><span class="card-label">就业影响</span><span class="card-content">编程员、数据分析师、网络管理员等岗位爆炸式增长，服务业蓬勃发展。</span></li>
-                    <li><span class="card-label">人口关联</span><span class="card-content">世界人口突破60亿大关，并继续保持强劲增长。</span></li>
+                    <li><span class="card-label">变革</span><span class="card-content">全球化加速，<span class="keyword-highlight">知识经济崛起</span>，信息获取与传播方式颠覆。</span></li>
+                    <li><span class="card-label">就业影响</span><span class="card-content">编程员、数据分析师、网络管理员等岗位<span class="keyword-highlight">爆炸式增长</span>，服务业蓬勃发展。</span></li>
+                    <li><span class="card-label">人口关联</span><span class="card-content">世界人口突破60亿大关，并继续<span class="keyword-highlight">保持强劲增长</span>。</span></li>
                 </ul>
             </div>
         </div>
@@ -342,15 +353,15 @@
 
         <div class="highlight-box">
             <h2>短暂阵痛，长远增长</h2>
-            <p>每一次技术革命都不可避免地带来“技术性失业”的担忧。但历史反复证明，这种失业往往是<b>暂时的结构性调整</b>，而非普遍性的永久失业。</p>
-            <p>社会演进的逻辑是，资本与政府不会长久“养闲人”，劳动力终将重新配置。新技术的本质是提升效率，创造前所未有的新产业、新工种和更多岗位。例如，G7国家失业率主要随经济周期波动，与技术革命的关联微乎其微。如果人口持续增长而整体失业率未剧烈恶化，便意味着社会提供了足够多的岗位来吸纳所有劳动力。</p>
-            <p>过去，技术取代的往往是重复性任务，而非整个职业。人类因此被解放，专注于需要创造力、批判性思维和复杂决策的工作。</p>
+            <p>每一次技术革命都不可避免地带来“技术性失业”的担忧。但历史反复证明，这种失业往往是<span class="keyword-highlight">暂时的结构性调整</span>，而非普遍性的永久失业。</p>
+            <p>社会演进的逻辑是，资本与政府不会长久“养闲人”，劳动力终将重新配置。新技术的本质是提升效率，<span class="keyword-highlight">创造前所未有的新产业、新工种和更多岗位</span>。例如，G7国家失业率主要随经济周期波动，与技术革命的关联微乎其微。如果人口持续增长而整体失业率未剧烈恶化，便意味着社会<span class="keyword-highlight">提供了足够多的岗位</span>来吸纳所有劳动力。</p>
+            <p>过去，技术取代的往往是重复性任务，而非整个职业。人类因此被解放，专注于需要<span class="keyword-highlight">创造力、批判性思维和复杂决策的工作</span>。</p>
         </div>
 
         <div class="conclusion">
             <h2>展望AI时代：挑战与机遇并存</h2>
-            <p>我们正身处人工智能的浪潮之巅，对AI将带来大规模失业的担忧合情合理。然而，历史的经验给予我们坚实的信心：</p>
-            <p><strong>AI虽会带来大量失业，但这将是暂时的。长远来看，它将创造出更多、更优质的工作岗位，推动人类社会迈向新的繁荣！</strong></p>
+            <p>我们正身处人工智能的浪潮之巅，对AI将带来大规模失业的担忧合情合理。然而，历史的经验给予我们<span class="keyword-highlight">坚实的信心</span>：</p>
+            <p><strong>AI虽会带来大量失业，但这将是暂时的。长远来看，它将<span class="keyword-highlight">创造出更多、更优质的工作岗位</span>，<span class="keyword-highlight">推动人类社会迈向新的繁荣</span>！</strong></p>
             <p>我们并非要否认AI带来的短期冲击，而是要以历史的纵深视角，看到技术进步为人类福祉带来的长远利好。</p>
         </div>
     </div>
